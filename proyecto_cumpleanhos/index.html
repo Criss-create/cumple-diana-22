@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Feliz Cumpleaños Diana</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Tipografías -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Quicksand:wght@400;600&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+</head>
+<div class="petals-container"></div>
+<body>
+
+
+
+<audio id="mainMusic" loop>
+    <source src="music/Paradise.mp3" type="audio/mpeg">
+</audio>
+    
+
+
+
+<!-- PAGINA 1 -->
+<section class="page active">
+    <h1 class="title">Feliz Cumpleaños Presiosa !!! 🎉</h1>
+    <button class="btn" onclick="nextPage()">Siguiente →</button>
+</section>
+
+<!-- PAGINA 2 -->
+<section class="page">
+    <h1 class="title">Hoy será un día especial para ti... ✨</h1>
+    <p class="text"> Así que realicé este pequeño sitio web para ti (espero te guste) </p>
+
+    <img src="images/foto1.jpg" class="floating-photo left">
+    <img src="images/foto2.jpg" class="floating-photo right">
+
+    <button class="btn" onclick="nextPage()">Siguiente →</button>
+</section>
+
+<!-- PAGINA 3 (VIDEO FONDO + PASTEL) -->
+<section class="page video-page">
+    <video class="bg-video" autoplay muted loop playsinline>
+        <source src="video/fondoPastel.mp4" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+   
+
+    <div class="cake-container">
+        <h1 class="title">Un pequeño pastel para ti (te lo mereces, aunque sea virtual) </h1>
+
+        <div class="cake">
+            <div class="plate"></div>
+            <div class="layer layer1"></div>
+            <div class="layer layer2"></div>
+            <div class="layer layer3"></div>
+            <div class="icing"></div>
+            <div class="drip drip1"></div>
+            <div class="drip drip2"></div>
+            <div class="drip drip3"></div>
+            <div class="candle">
+                <div class="flame"></div>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn" onclick="nextPage()">Siguiente →</button>
+    <img src="images/foto3.jpg" class="corner-photo">
+</section>
+
+<!-- PAGINA 4 TEXTO + FOTO -->
+<section class="page">
+    <div class="split">
+
+        <div class="left-text">
+            <h1 class="title">Para ti 💜</h1>
+            <p class="text">
+
+                Creo que tú mejor que nadie sabes lo especial e 
+                importante que eres para mi, y aunque este no 
+                sea el mejor regalo que te he dado... 
+
+                Quiero que sepas que me siento orgulloso de ti, 
+                bueno, siempre lo estado, asi que 
+                por eso me decidí hacerte este pequeño 
+                presente por tu cumpleaños, espero y esto 
+                dure lo suficiente porque faltará tiempo
+                para este y otros detalles.
+
+                Te quiero, chaparra.
+                
+            </p>
+        </div>
+
+        <div class="right-video">
+            <video class="side-video" loop controls playsinline>
+                <source src="video/videoFinal.mp4" type="video/mp4">
+                Tu navegador no soporta video.
+            </video>
+        </div>
+
+    </div>
+
+    <button class="btn" onclick="nextPage()">Siguiente →</button>
+</section>
+
+<!-- PAGINA 5 -->
+<section class="page">
+    <h1 class="title">¿Te gustó la sorpresa? </h1>
+
+    <div class="buttons">
+        <button class="btn" id="yesBtn">Sí</button>
+        <button class="btn" id="noBtn">No</button>
+    </div>
+
+    <p class="text hidden-message" id="finalMessage">
+    Sabía que dirías que sí, pero intenta dar en el NO a ver si puedes
+    </p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

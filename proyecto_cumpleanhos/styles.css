@@ -1,0 +1,384 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(to bottom, #0f0f0f, #1a0033);
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+}
+
+/* PAGINAS */
+.page {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.page.active {
+    display: flex;
+}
+
+/* TITULOS */
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+/* TEXTO */
+.text {
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+}
+
+/* BOTONES */
+.btn {
+    font-family: 'Orbitron', sans-serif;
+    background: linear-gradient(45deg, #6a0dad, #b266ff);
+    border: none;
+    padding: 12px 28px;
+    margin: 10px;
+    color: white;
+    font-size: 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #8a2be2;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #b266ff;
+}
+
+/* FOTOS DINAMICAS */
+.floating-photo {
+    position: absolute;
+    width: 160px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px purple;
+    opacity: 0;
+    animation: photoAppear 1.5s forwards;
+}
+
+.left {
+    bottom: 30px;
+    left: 40px;
+    transform: rotate(-15deg);
+}
+
+.right {
+    bottom: 30px;
+    right: 40px;
+    transform: rotate(15deg);
+}
+
+@keyframes photoAppear {
+    to {
+        opacity: 1;
+    }
+}
+.corner-photo {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    width: 170px;
+    transform: rotate(15deg);
+    border-radius: 15px;
+    box-shadow: 0 0 25px purple;
+    opacity: 0;
+    animation: photoAppear 1.5s forwards;
+    animation-delay: 3.5s;
+}
+
+/* VIDEO PAGE */
+.video-page {
+    background: none;
+}
+
+.video-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: -1;
+}
+
+/* PASTEL CORREGIDO */
+.cake {
+    position: relative;
+    margin: 60px auto;
+    width: 200px;
+    height: 220px;
+}
+
+/* Plato */
+.plate {
+    width: 220px;
+    height: 20px;
+    background: #ccc;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    left: -10px;
+}
+
+/* Capas */
+.layer {
+    position: absolute;
+    width: 200px;
+    height: 50px;
+    left: 0;
+    border-radius: 10px;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    animation: buildUp 0.8s forwards;
+}
+
+.layer1 {
+    background: #6a0dad;
+    bottom: 20px;
+    animation-delay: 0.5s;
+}
+
+.layer2 {
+    background: #8a2be2;
+    bottom: 70px;
+    animation-delay: 1.2s;
+}
+
+.layer3 {
+    background: #b266ff;
+    bottom: 120px;
+    animation-delay: 1.9s;
+}
+
+@keyframes buildUp {
+    to {
+        transform: scaleY(1);
+    }
+}
+
+/* Glaseado */
+.icing {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 60px;
+    background: linear-gradient(to bottom, #ffffff, #f3e5ff);
+    border-radius: 50% 50% 30px 30px;
+    z-index: 3;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.35),
+        inset 0 -12px 20px rgba(0,0,0,0.2),
+        inset 0 8px 15px rgba(255,255,255,0.9);
+
+    overflow: hidden;
+}
+
+.drip {
+    position: absolute;
+    width: 22px;
+    height: 35px;
+    background: #f3e5ff;
+    border-radius: 50%;
+    top: 20px;
+    z-index: 3;
+    animation: dripMove 2.5s ease-in-out infinite alternate;
+}
+
+.drip1 { left: 40px; }
+.drip2 { left: 100px; }
+.drip3 { left: 160px; }
+
+@keyframes dripMove {
+    from { height: 30px; }
+    to { height: 42px; }
+}
+
+/* Vela */
+.candle {
+    position: absolute;
+    width: 10px;
+    height: 40px;
+    background: white;
+
+    bottom: 190px;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+    animation-delay: 3.2s;
+
+    z-index: 5;
+}
+
+/* Llama */
+.flame {
+    position: absolute;
+    width: 14px;
+    height: 20px;
+    background: radial-gradient(circle, #ffcc00 0%, orange 60%, red 100%);
+    border-radius: 50% 50% 50% 50%;
+    top: -20px;
+    left: -2px;
+    animation: flameMove 0.2s infinite alternate;
+}
+
+@keyframes flameMove {
+    from { transform: scaleY(1) rotate(-3deg); }
+    to { transform: scaleY(1.2) rotate(3deg); }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* SPLIT */
+.split {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+}
+
+.left-text {
+    width: 40%;
+    text-align: left;
+}
+
+.right-image {
+    width: 40%;
+}
+
+.side-photo {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 0 20px purple;
+}
+
+/* VIDEO LADO DERECHO */
+
+.right-video {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.side-video {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px purple;
+    transform: rotate(5deg);
+    transition: 0.4s;
+}
+
+.side-video:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 0 40px #b266ff;
+}
+
+.hidden-message {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+
+.hidden-message.show {
+    opacity: 1;
+    transform: translateY(0);
+    animation: glowText 1.5s ease-in-out infinite alternate;
+}
+
+/* Animación suave tipo brillo */
+@keyframes glowText {
+    from {
+        text-shadow: 0 0 5px #b266ff;
+    }
+    to {
+        text-shadow: 0 0 20px #d9a6ff;
+    }
+}
+
+/* VIDEO DE FONDO SOLO PÁGINA PASTEL */
+
+.video-page {
+    position: relative;
+    overflow: hidden;
+}
+
+.bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: blur(8px) brightness(0.5);
+}
+
+/* Oscurecedor encima del video */
+.video-page::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+.petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.petal {
+    position: absolute;
+    top: -50px;
+    width: 25px;
+    height: 25px;
+    background-size: cover;
+    opacity: 0.6;
+    filter: drop-shadow(0 0 5px rgba(255,255,255,0.4));
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
